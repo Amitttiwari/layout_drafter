@@ -1,0 +1,54 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0
+rootdir: A:\New folder\SMB\layout_drafter
+configfile: pytest.ini
+plugins: anyio-4.12.1
+collected 5 items
+
+tests\test_drafter.py .                                                  [ 20%]
+tests\test_layout.py F                                                   [ 40%]
+tests\test_parser.py ...                                                 [100%]
+
+================================== FAILURES ===================================
+____________________________ test_generate_layout _____________________________
+tests\test_layout.py:20: in test_generate_layout
+    assert len(fp.rooms) == 2 + 1 + 1 + 1 + 1 # 2 bed + 1 liv + 1 kit + 1 bath + 1 corridor
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert 7 == ((((2 + 1) + 1) + 1) + 1)
+E    +  where 7 = len([LayoutRoom(id='living_room_3', type='living_room', x=0.0, y=0.0, width=6284.870073178498, height=4829.290861469939, z...9)], windows=[Window(x1=1868.3806570155928, y1=10558.581722939876, x2=3068.380657015593, y2=10558.581722939876)]), ...])
+E    +    where [LayoutRoom(id='living_room_3', type='living_room', x=0.0, y=0.0, width=6284.870073178498, height=4829.290861469939, z...9)], windows=[Window(x1=1868.3806570155928, y1=10558.581722939876, x2=3068.380657015593, y2=10558.581722939876)]), ...] = FloorPlan(rooms=[LayoutRoom(id='living_room_3', type='living_room', x=0.0, y=0.0, width=6284.870073178498, height=4829....581722939876)])], total_area=1000.0000000000001, warnings=['bedroom_2 is not adjacent to any bathroom as requested.']).rooms
+============================== warnings summary ===============================
+C:\Python313\Lib\site-packages\ezdxf\queryparser.py:50
+  C:\Python313\Lib\site-packages\ezdxf\queryparser.py:50: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+    number.addParseAction(lambda t: float(t[0]))  # convert to float
+
+C:\Python313\Lib\site-packages\ezdxf\queryparser.py:51
+  C:\Python313\Lib\site-packages\ezdxf\queryparser.py:51: PyparsingDeprecationWarning: 'addParseAction' deprecated - use 'add_parse_action'
+    string_ = quotedString.addParseAction(lambda t: t[0][1:-1])  # remove quotes
+
+C:\Python313\Lib\site-packages\ezdxf\queryparser.py:57
+  C:\Python313\Lib\site-packages\ezdxf\queryparser.py:57: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    Relation = oneOf(["==", "!=", "<", "<=", ">", ">=", "?", "!?"])
+
+C:\Python313\Lib\site-packages\ezdxf\queryparser.py:63
+  C:\Python313\Lib\site-packages\ezdxf\queryparser.py:63: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    ).setResultsName("EntityQuery")
+
+C:\Python313\Lib\site-packages\ezdxf\queryparser.py:65
+  C:\Python313\Lib\site-packages\ezdxf\queryparser.py:65: PyparsingDeprecationWarning: 'infixNotation' deprecated - use 'infix_notation'
+    InfixBoolQuery = infixNotation(
+
+C:\Python313\Lib\site-packages\ezdxf\queryparser.py:72
+  C:\Python313\Lib\site-packages\ezdxf\queryparser.py:72: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    ).setResultsName("AttribQuery")
+
+C:\Python313\Lib\site-packages\ezdxf\queryparser.py:74
+  C:\Python313\Lib\site-packages\ezdxf\queryparser.py:74: PyparsingDeprecationWarning: 'setResultsName' deprecated - use 'set_results_name'
+    AttribQueryOptions = Literal("i").setResultsName("AttribQueryOptions")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_layout.py::test_generate_layout - AssertionError: assert 7 ...
+=================== 1 failed, 4 passed, 7 warnings in 3.06s ===================
+
+STDERR:

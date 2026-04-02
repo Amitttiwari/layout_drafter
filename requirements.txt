@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+ezdxf
+anthropic
+pydantic
+pytest
+python-dotenv
